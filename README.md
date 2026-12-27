@@ -99,12 +99,15 @@ This repository is intended for offline single-player testing/playing purposes o
 
 ## 👥 Contributors
 <!-- CONTRIBUTORS:START -->
-*Waiting for contributor list...*
+
 <!-- CONTRIBUTORS:END -->
 
 ## 📊 Live Project Stats
 <!-- STATS:START -->
-*Waiting for first workflow run...*
+* **Mod Version (ModInfo.json):** `1`
+* **C# Source Files:** `7` files in `src/`
+* **Total Commits:** `38`
+* **Last Updated:** `2026-12-27`
 <!-- STATS:END -->
 
 ## 💬 Contact
