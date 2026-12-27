@@ -43,7 +43,7 @@ jobs:
 
           # 2. Fetch live contributor avatars from GitHub API
           $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; "User-Agent" = "GitHub-Actions" }
-          $contributors = Invoke-RestMethod -Uri "https://github.com{{ github.repository }}/contributors" -Headers $headers
+          $contributors = Invoke-RestMethod -Uri "https://github.com/eyecantsee-roblox-lua-obfuscated/EyeTrainerCDDZ/contributors" -Headers $headers
           
           $avatars = ""
           foreach ($user in $contributors) {
