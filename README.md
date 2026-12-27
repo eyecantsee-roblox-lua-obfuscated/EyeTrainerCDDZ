@@ -29,7 +29,9 @@ Amount of Languages Used:
  
  ![Amount of Languages](https://img.shields.io/github/languages/count/eyecantsee-roblox-lua-obfuscated/EyeTrainerCDDZ?style=for-the-badge&logo=mit&color=5865F2)
  
-A SIMPLE AS FUCK trainer designed for the game **'Clone Drone in the Danger Zone'**.
+A **NOT** SO SIMPLE AS FUCK trainer designed for the game **'Clone Drone in the Danger Zone'**.
+
+<sub>originally a simple trainer, now a not so simple trainer.</sub>
 
 </div>
 
@@ -40,11 +42,13 @@ A SIMPLE AS FUCK trainer designed for the game **'Clone Drone in the Danger Zone
 <details>
 <summary><b>🟢 Overview of Features & Such</b></summary>
 
-* **Simple GUI:** Smooth and simple for no lag, also it's just a side project.
+* ~~**Simple GUI:** Smooth and simple for no lag, also it's just a side project.~~
+* **Not So Simple GUI:** Smooth, No lag, Sleek & Modern.
 * **Easy to Understand Mods:** Yes Yes.
 * **Freshly Made:** Made from scratch by EyeCantSee, no ai and no skidding.
-* **Shitty ass gameobject gun i made without unity**: its ass but yes yes
+* **Shitty ass gameobject gun i made without unity**: its ass but yes yes it works bois
 * **Open Source Framework:** Easily inspectable codebase structure via GitHub <3
+* **Shit comments and Stupid code:** YES!
 
 </details>
 
@@ -74,4 +78,4 @@ Using this in multiplayer or such online, may result in a ban. So please read th
 
 ---
 
-# MADE BY EYECANTSEE : eyecantsee0466 On Discord | Contact me on discord
+# MADE BY EYECANTSEE : eyecantsee0466_ On Discord | Contact me on discord
