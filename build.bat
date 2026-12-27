@@ -67,17 +67,24 @@ if errorlevel 1 (
 
 copy /y "%HERE%ModInfo.json" "%OUT%\ModInfo.json" >nul
 
+xcopy "%HERE%Images" "%OUT%\Images\" /E /I /Y >nul
+if errorlevel 1 (
+    echo [ERROR] Could not copy images to the output folder.
+    exit /b 1
+)
+
 rem Install into the game's mods folder if it exists.
 if exist "%GAME_DIR%\mods" (
     if not exist "!GAME_DIR!\mods\CDDZTrainerMod" mkdir "!GAME_DIR!\mods\CDDZTrainerMod"
     copy /y "!OUT!\CDDZTrainerMod.dll" "!GAME_DIR!\mods\CDDZTrainerMod\" >nul
     copy /y "!OUT!\ModInfo.json" "!GAME_DIR!\mods\CDDZTrainerMod\" >nul
+    xcopy /y "%OUT%\Images\" "!GAME_DIR!\mods\CDDZTrainerMod\Images\" >nul
     echo.
     echo [OK] Built and installed to: !GAME_DIR!\mods\CDDZTrainerMod
 ) else (
     echo.
     echo [OK] Built to: !OUT!
     echo      No "mods" folder found in the game directory, so copy CDDZTrainerMod.dll,
-    echo      ModInfo.json and icon.png into a new folder inside your Mod-Bot mods folder yourself.
+    echo      ModInfo.json and Images\"all images" into a new folder inside your Mod-Bot mods folder yourself.
 )
 endlocal
