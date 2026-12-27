@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # EyeTrainerCDDZ
 
@@ -29,9 +29,9 @@ Amount of Languages Used:
  
  ![Amount of Languages](https://img.shields.io/github/languages/count/eyecantsee-roblox-lua-obfuscated/EyeTrainerCDDZ?style=for-the-badge&logo=mit&color=5865F2)
  
-A **NOT** SO SIMPLE AS FUCK trainer designed for the game **'Clone Drone in the Danger Zone'**.
+A **NOT** SO SIMPLE trainer designed for the game **'Clone Drone in the Danger Zone'**.
 
-<sub>originally a simple trainer, now a not so simple trainer.</sub>
+<sub>originally a simple trainer, now a not-so-simple trainer.</sub>
 
 </div>
 
@@ -43,12 +43,12 @@ A **NOT** SO SIMPLE AS FUCK trainer designed for the game **'Clone Drone in the 
 <summary><b>🟢 Overview of Features & Such</b></summary>
 
 * ~~**Simple GUI:** Smooth and simple for no lag, also it's just a side project.~~
-* **Not So Simple GUI:** Smooth, No lag, Sleek & Modern.
-* **Easy to Understand Mods:** Yes Yes.
-* **Freshly Made:** Made from scratch by EyeCantSee, no ai and no skidding.
-* **Shitty ass gameobject gun i made without unity**: its ass but yes yes it works bois
-* **Open Source Framework:** Easily inspectable codebase structure via GitHub <3
-* **Shit comments and Stupid code:** YES!
+* **Sleek Modern GUI:** Smooth, responsive, and lag-free interface (`TrainerBehaviour.Gui.cs`).
+* **Easy-to-Use Mods:** Straightforward toggles and gameplay tweaks (`TrainerBehaviour.cs`, `ChristmasFx.cs`).
+* **Custom GameObject Gun:** Built without Unity (janky as FUUUCCCKK, hilarious, and functional).
+* **100% Built From Scratch:** Written by EyeCantSee with zero AI boilerplate or skidding (Fresh like a pizza).
+* ~~**Open Source Framework:** Easily inspectable codebase structure via GitHub <3~~
+* **Open Source:** Fully inspectable C# codebase via GitHub full of plenty of raw comments and stupid code.
 
 </details>
 
@@ -65,17 +65,47 @@ This repository is intended for offline single-player testing/playing purposes o
 
 </details>
 
-### Yes,
-You can make a pull request or suggest mods/code in issues and/or make issues if there are errors
+---
 
-You can help commit and maybe get perks plus i'll add a credits area with your name
+## 🛠️ Building from Source
 
-You can fork or skid but give credits boii, no reel skiddas allowed
-
-You can star if you want :3
-
-Using this in multiplayer or such online, may result in a ban. So please read the Disclaimer above first, Thank you & Thanks for you're patience.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/eyecantsee-roblox-lua-obfuscated/EyeTrainerCDDZ
+   ```
+2. **Configure your game path:**
+   * Copy `GameDir.props.example` and rename it to `GameDir.props`.
+   * Edit `GameDir.props` so it points to your local *Clone Drone in the Danger Zone* installation folder.
+3. **Compile the mod:**
+   * Run `build.bat` (or open `CDDZTrainerMod.sln` in Visual Studio and build targeting **.NET Framework 4.7.2**) if you can get it to work.
+   * Your compiled `CDDZTrainerMod.dll` and assets will output to the `out/` folder.
+   * It should be successfully put into your mods/ folder if you installed mod bot correctly.
 
 ---
 
-# MADE BY EYECANTSEE : eyecantsee0466_ On Discord | Contact me on discord
+## 🤝 Contributing & Credits
+* **Pull Requests & Issues:** Found a bug or want to add a cool feature? Open an Issue or submit a Pull Request! Helpful contributors get added to a credits list.
+* **Forking:** Feel free to fork or learn from the code—just give proper credit (no skidding!).
+* **Show Support:** Drop a ⭐ on the repo if you enjoy the trainer!
+
+---
+
+## 📸 Showcase
+
+### Trainer Menu
+![Trainer GUI Preview](media/gui-preview.png)
+
+---
+
+## 👥 Contributors
+<!-- CONTRIBUTORS:START -->
+*Waiting for contributor list...*
+<!-- CONTRIBUTORS:END -->
+
+## 📊 Live Project Stats
+<!-- STATS:START -->
+*Waiting for first workflow run...*
+<!-- STATS:END -->
+
+## 💬 Contact
+Made by **EyeCantSee** — Add me on Discord: **`eyecantsee0466_`** OR Join my server: **`https://discord.gg/eyemodding`**

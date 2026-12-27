@@ -1,0 +1,11 @@
+{
+  "name": "EyeTrainerCDDZ C# Dev Environment",
+  "image": "microsoft.com",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# Custom EyeTrainerCDDZ Labels
+- name: "mod-idea"
+  color: "8A2BE2" # Purple
+  description: "Suggestions for new trainer features, cheats, or gameobject mods"
+
+- name: "gui-bug"
+  color: "E99695" # Soft Red/Pink
+  description: "Visual glitches, layout issues, or lag in the trainer UI"
+
+- name: "game-update-broke-it"
+  color: "D93F0B" # Bright Orange-Red
+  description: "A Clone Drone in the Danger Zone patch broke hooks or offsets"
+
+- name: "crash / error"
+  color: "B60205" # Deep Red
+  description: "Exceptions, game crashes, or assembly/build errors"
+
+- name: "help wanted"
+  color: "008672" # Teal
+  description: "Looking for contributors to help write C# code or find offsets"
+
+- name: "good first issue"
+  color: "7057FF" # Blurple
+  description: "Easy fixes or tweaks good for newcomers"
+
+- name: "wontfix / multiplayer"
+  color: "000000" # Black
+  description: "Out of scope (e.g., online multiplayer exploits)"

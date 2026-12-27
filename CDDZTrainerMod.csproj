@@ -33,9 +33,41 @@
   </ItemGroup>
 
   <ItemGroup>
+	<None Update="docs\media\icon.png">
+	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</None>
+	<None Update="docs\media\icon2.png">
+	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</None>
+	<None Update="docs\media\icon3.png">
+	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</None>
+	<None Update="docs\media\icon4.png">
+	  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</None>
 	<None Update="ModInfo.json" CopyToOutputDirectory="PreserveNewest" />
 	<None Update="Images\**\*.png" CopyToOutputDirectory="PreserveNewest" />
     <None Remove="GameDir.props;GameDir.props.example;README.txt;build.bat" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include=".devcontainer\devcontainer.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include=".github\copilot-instructions.md" />
+    <None Include=".github\dependabot.yml" />
+    <None Include=".github\labeler.yml" />
+    <None Include=".github\labels.yml" />
+    <None Include=".github\release.yml" />
+    <None Include=".github\workflows\auto-labeler.yml" />
+    <None Include=".github\workflows\auto-release.yml" />
+    <None Include=".github\workflows\build.yml" />
+    <None Include=".github\workflows\codeql.yml" />
+    <None Include=".github\workflows\greetings.yml" />
+    <None Include=".github\workflows\label-sync.yml" />
+    <None Include=".github\workflows\readme-stats.yml" />
+    <None Include=".github\workflows\stale.yml" />
   </ItemGroup>
 
   <!-- After a successful build, copy the mod into the game's mods folder (if it exists).

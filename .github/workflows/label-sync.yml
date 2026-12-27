@@ -1,0 +1,26 @@
+name: Sync Labels
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - '.github/labels.yml'
+  workflow_dispatch: # Lets you click "Run workflow" manually in the Actions tab
+
+permissions:
+  issues: write # Required to create, edit, and delete repo labels
+
+jobs:
+  label-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync GitHub Labels
+        uses: EndBug/label-sync@v2
+        with:
+          config-file: .github/labels.yml
+          # Set to 'true' if you want this file to delete GitHub's default labels (like 'enhancement' or 'invalid'), In which i personally don't want but ying yang ig'
+          delete-other-labels: false 

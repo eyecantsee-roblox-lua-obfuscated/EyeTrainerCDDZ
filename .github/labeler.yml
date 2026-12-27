@@ -1,0 +1,11 @@
+gui:
+  - changed-files:
+      - any-glob-to-any-file: 'src/*Gui*.cs'
+
+core-mod:
+  - changed-files:
+      - any-glob-to-any-file: 'src/*.cs'
+
+docs:
+  - changed-files:
+      - any-glob-to-any-file: ['**/*.md', 'docs/**']

@@ -1,0 +1,72 @@
+name: Update Live README Stats
+
+on:
+  push:
+    branches: [ "master" ]
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Update README Stats and Contributors
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $readme = Get-Content "README.md" -Raw -Encoding UTF8
+
+          # 1. Gather live repository & mod metrics
+          $lastUpdate = git log -1 --format="%cd" --date=format:"%Y-%m-%d"
+          $commitCount = git rev-list --count HEAD
+          $csFiles = (Get-ChildItem -Path "src" -Filter "*.cs" -Recurse).Count
+          $modInfo = Get-Content "ModInfo.json" -Raw | ConvertFrom-Json
+          $modVersion = if ($modInfo.Version) { $modInfo.Version } elseif ($modInfo.version) { $modInfo.version } else { "Latest" }
+
+          $statsBlock = @"
+          <!-- STATS:START -->
+          * **Mod Version (`ModInfo.json`):** ``$modVersion``
+          * **C# Source Files:** ``$csFiles`` files in ``src/``
+          * **Total Commits:** ``$commitCount``
+          * **Last Updated:** ``$lastUpdate``
+          <!-- STATS:END -->
+          "@
+
+          # 2. Fetch live contributor avatars from GitHub API
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; "User-Agent" = "GitHub-Actions" }
+          $contributors = Invoke-RestMethod -Uri "https://github.com{{ github.repository }}/contributors" -Headers $headers
+          
+          $avatars = ""
+          foreach ($user in $contributors) {
+            if ($user.type -eq "User") {
+              $avatars += "<a href=`"(user.html_url)`"><img src=`"(user.avatar_url)&s=60`" width=`"50`" height=`"50`" alt=`"(user.login)`" title=`"(user.login) ((user.contributions) commits)`" /></a> "
+            }
+          }
+
+          $contribBlock = @"
+          <!-- CONTRIBUTORS:START -->
+          $avatars
+          <!-- CONTRIBUTORS:END -->
+          "@
+
+          # 3. Replace blocks in README.md
+          $readme = [regex]::Replace($readme, "(?s)<!-- STATS:START -->.*?<!-- STATS:END -->", $statsBlock)
+          $readme = [regex]::Replace($readme, "(?s)<!-- CONTRIBUTORS:START -->.*?<!-- CONTRIBUTORS:END -->", $contribBlock)
+
+          Set-Content -Path "README.md" -Value $readme -Encoding UTF8 -NoNewline
+
+      - name: Commit and push updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@github.com"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: auto-update README stats and contributors [skip ci]" && git push)

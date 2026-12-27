@@ -1,0 +1,20 @@
+﻿changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+  categories:
+    - title: 🚀 New Features & Mods
+      labels:
+        - enhancement
+        - feature
+    - title: 🐛 Bug Fixes
+      labels:
+        - bug
+        - fix
+    - title: 🎨 GUI & Polish
+      labels:
+        - ui
+        - gui
+    - title: 📦 Other Changes
+      labels:
+        - "*"
