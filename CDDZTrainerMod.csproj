@@ -63,7 +63,6 @@
     <None Include=".github\workflows\auto-labeler.yml" />
     <None Include=".github\workflows\auto-release.yml" />
     <None Include=".github\workflows\build.yml" />
-    <None Include=".github\workflows\codeql.yml" />
     <None Include=".github\workflows\greetings.yml" />
     <None Include=".github\workflows\label-sync.yml" />
     <None Include=".github\workflows\readme-stats.yml" />
