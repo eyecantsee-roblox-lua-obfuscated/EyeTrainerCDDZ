@@ -57,6 +57,7 @@
   <ItemGroup>
     <None Include=".github\copilot-instructions.md" />
     <None Include=".github\dependabot.yml" />
+    <None Include=".github\FUNDING.yml" />
     <None Include=".github\labeler.yml" />
     <None Include=".github\labels.yml" />
     <None Include=".github\release.yml" />

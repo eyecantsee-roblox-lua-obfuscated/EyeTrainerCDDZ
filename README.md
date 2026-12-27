@@ -45,7 +45,7 @@ A **NOT** SO SIMPLE trainer designed for the game **'Clone Drone in the Danger Z
 * ~~**Simple GUI:** Smooth and simple for no lag, also it's just a side project.~~
 * **Sleek Modern GUI:** Smooth, responsive, and lag-free interface (`TrainerBehaviour.Gui.cs`).
 * **Easy-to-Use Mods:** Straightforward toggles and gameplay tweaks (`TrainerBehaviour.cs`, `ChristmasFx.cs`).
-* **Custom GameObject Gun:** Built without Unity (janky as FUUUCCCKK, hilarious, and functional).
+* **Custom GameObject Gun:** Built without Unity (janky as FUUUCCCKK, But ultimately hilarious, and functional).
 * **100% Built From Scratch:** Written by EyeCantSee with zero AI boilerplate or skidding (Fresh like a pizza).
 * ~~**Open Source Framework:** Easily inspectable codebase structure via GitHub <3~~
 * **Open Source:** Fully inspectable C# codebase via GitHub full of plenty of raw comments and stupid code.
@@ -58,7 +58,9 @@ A **NOT** SO SIMPLE trainer designed for the game **'Clone Drone in the Danger Z
 <summary><b>⚠️ DISCLAIMER</b></summary>
 
 <div align="center">
-This repository is intended for offline single-player testing/playing purposes only. Using this trainer in online multiplayer environments may violate service terms or result in account bans. Use at your own risk.
+This repository is intended for offline single-player testing/playing purposes only.
+
+Using this trainer in online multiplayer environments may violate service terms or result in account bans. Use at your own risk.
  
  I, **EyeCantSee** am **NOT** responsible for any bans using this menu.
 </div>
@@ -90,13 +92,6 @@ This repository is intended for offline single-player testing/playing purposes o
 
 ---
 
-## 📸 Showcase
-
-### Trainer Menu
-![Trainer GUI Preview](media/gui-preview.png)
-
----
-
 ## 👥 Contributors
 <!-- CONTRIBUTORS:START -->
 
@@ -109,6 +104,15 @@ This repository is intended for offline single-player testing/playing purposes o
 * **Total Commits:** `38`
 * **Last Updated:** `2026-12-27`
 <!-- STATS:END -->
+
+---
+
+## 📸 Showcase
+
+### Trainer Menu
+![Trainer GUI Preview](docs/media/gui-preview.png)
+
+---
 
 ## 💬 Contact
 Made by **EyeCantSee** — Add me on Discord: **`eyecantsee0466_`** OR Join my server: **`https://discord.gg/eyemodding`**
