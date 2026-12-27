@@ -5,7 +5,7 @@ Welcome to the official guide for **EyeTrainerCDDZ**, a custom trainer for *Clon
 ## Quick Navigation
 * [Installation Guide](#installation)
 * [Hotkeys & Controls](#controls)
-* [Troubleshooting](../SUPPORT.md)
+<!--* [Troubleshooting](../SUPPORT.md)!--> <!-- Removed cuz  like yk !-->
 
 ## Installation
 1. Download the latest `CDDZTrainerMod.zip` file from the [Releases](https://github.com/eyecantsee-roblox-lua-obfuscated/EyeTrainerCDDZ/releases) page.
