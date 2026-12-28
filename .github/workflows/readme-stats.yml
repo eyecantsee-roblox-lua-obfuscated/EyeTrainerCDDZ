@@ -1,10 +1,11 @@
+
 name: Update Live README Stats
 
 on:
   push:
-    branches: [ "master" ]
+    branches: ["master"]
   schedule:
-    - cron: '0 0 * * *'
+    - cron: "0 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,6 +14,7 @@ permissions:
 jobs:
   update-readme:
     runs-on: windows-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -20,57 +22,145 @@ jobs:
           fetch-depth: 0
 
       - name: Update README Stats and Contributors
+        shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          $ErrorActionPreference = "Stop"
+
           $readme = Get-Content "README.md" -Raw -Encoding UTF8
 
-          # 1. Gather live repository & mod metrics
+          # ============================================================
+          # 1. Gather repository and mod statistics
+          # ============================================================
+
           $lastUpdate = git log -1 --format="%cd" --date=format:"%Y-%m-%d"
           $commitCount = git rev-list --count HEAD
-          $csFiles = (Get-ChildItem -Path "src" -Filter "*.cs" -Recurse).Count
-          $modInfo = Get-Content "ModInfo.json" -Raw | ConvertFrom-Json
-          $modVersion = if ($modInfo.Version) { $modInfo.Version } elseif ($modInfo.version) { $modInfo.version } else { "Latest" }
+
+          $csFiles = @(
+              Get-ChildItem -Path "src" -Filter "*.cs" -File -Recurse -ErrorAction SilentlyContinue
+          ).Count
+
+          $modInfo = Get-Content "ModInfo.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+
+          $modVersion = if ($modInfo.Version) {
+              $modInfo.Version
+          } else {
+              "Latest"
+          }
 
           $statsBlock = @"
           <!-- STATS:START -->
-          * **Mod Version (`ModInfo.json`):** ``$modVersion``
+          * **Mod Version (``ModInfo.json``):** ``$modVersion``
           * **C# Source Files:** ``$csFiles`` files in ``src/``
           * **Total Commits:** ``$commitCount``
           * **Last Updated:** ``$lastUpdate``
           <!-- STATS:END -->
           "@
 
-          # 2. Fetch repo owner + live contributors from GitHub API
-          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; "User-Agent" = "GitHub-Actions" }
-          $repoData = Invoke-RestMethod -Uri "https://github.com/eyecantsee-roblox-lua-obfuscated/EyeTrainerCDDZ" -Headers $headers
-          $owner = $repoData.owner
+          # ============================================================
+          # 2. Fetch repository owner and contributors from GitHub API
+          # ============================================================
 
-          $userMap = @{}
-          $userMap[$owner.login] = @{
-            login = $owner.login
-            html_url = $owner.html_url
-            avatar_url = $owner.avatar_url
-            label = "$($owner.login) (Creator)"
+          $headers = @{
+              Authorization = "Bearer $env:GH_TOKEN"
+              Accept = "application/vnd.github+json"
+              "X-GitHub-Api-Version" = "2022-11-28"
+              "User-Agent" = "GitHub-Actions"
           }
 
+          $repoSlug = $env:GITHUB_REPOSITORY
+
+          if ([string]::IsNullOrWhiteSpace($repoSlug)) {
+              $repoSlug = "eyecantsee-roblox-lua-obfuscated/EyeTrainerCDDZ"
+          }
+
+          # IMPORTANT: Use api.github.com, NOT github.com.
+          $repoData = Invoke-RestMethod `
+              -Uri "https://api.github.com/repos/$repoSlug" `
+              -Headers $headers
+
+          $owner = $repoData.owner
+
+          if ($null -eq $owner) {
+              throw "GitHub API did not return a repository owner."
+          }
+
+          $ownerLogin = [string]$owner.login
+
+          if ([string]::IsNullOrWhiteSpace($ownerLogin)) {
+              throw "Repository owner login is missing."
+          }
+
+          # Store contributors using their GitHub login as the key.
+          $userMap = @{}
+
+          # Always include the repository creator.
+          $userMap[$ownerLogin] = @{
+              login = $ownerLogin
+              html_url = $owner.html_url
+              avatar_url = $owner.avatar_url
+              label = "$ownerLogin (Creator)"
+          }
+
+          # Fetch actual contributors.
           try {
-            $contributors = Invoke-RestMethod -Uri "https://github.com/eyecantsee-roblox-lua-obfuscated/EyeTrainerCDDZ/contributors" -Headers $headers
-            foreach ($user in $contributors) {
-              if ($user.type -eq "User" -and -not $userMap.ContainsKey($user.login)) {
-                $userMap[$user.login] = @{
-                  login = $user.login
-                  html_url = $user.html_url
-                  avatar_url = $user.avatar_url
-                  label = "$($user.login) ($($user.contributions) commits)"
-                }
+              $contributors = Invoke-RestMethod `
+                  -Uri "https://api.github.com/repos/$repoSlug/contributors?per_page=100" `
+                  -Headers $headers
+
+              foreach ($user in $contributors) {
+
+                  $login = [string]$user.login
+
+                  if (
+                      $user.type -eq "User" -and
+                      -not [string]::IsNullOrWhiteSpace($login) -and
+                      -not $userMap.ContainsKey($login)
+                  ) {
+                      $userMap[$login] = @{
+                          login = $login
+                          html_url = $user.html_url
+                          avatar_url = $user.avatar_url
+                          label = "$login ($($user.contributions) commits)"
+                      }
+                  }
               }
-            }
-          } catch {}
+
+          } catch {
+              Write-Warning "Could not retrieve contributors: $($_.Exception.Message)"
+          }
+
+          # ============================================================
+          # 3. Generate contributor avatar HTML
+          # ============================================================
 
           $avatars = ""
+
           foreach ($entry in $userMap.Values) {
-            $avatars += "<a href=`"(entry.html_url)`"><img src=`"(entry.avatar_url)&s=60`" width=`"50`" height=`"50`" alt=`"(entry.login)`" title=`"(entry.label)`" /></a> "
+
+              if (
+                  [string]::IsNullOrWhiteSpace([string]$entry.avatar_url) -or
+                  [string]::IsNullOrWhiteSpace([string]$entry.html_url)
+              ) {
+                  continue
+              }
+
+              $avatarUrl = [string]$entry.avatar_url
+
+              if ($avatarUrl.Contains("?")) {
+                  $avatarUrl += "&s=60"
+              } else {
+                  $avatarUrl += "?s=60"
+              }
+
+              $avatars += (
+                  '<a href="{0}"><img src="{1}" width="50" height="50" alt="{2}" title="{3}" /></a> ' -f `
+                  $entry.html_url, `
+                  $avatarUrl, `
+                  $entry.login, `
+                  $entry.label
+              )
           }
 
           $contribBlock = @"
@@ -79,15 +169,78 @@ jobs:
           <!-- CONTRIBUTORS:END -->
           "@
 
-          # 3. Replace blocks in README.md
-          $readme = [regex]::Replace($readme, "(?s)<!-- STATS:START -->.*?<!-- STATS:END -->", $statsBlock)
-          $readme = [regex]::Replace($readme, "(?s)<!-- CONTRIBUTORS:START -->.*?<!-- CONTRIBUTORS:END -->", $contribBlock)
+          # ============================================================
+          # 4. Update README sections
+          # ============================================================
+
+          $statsPattern = '(?s)<!-- STATS:START -->.*?<!-- STATS:END -->'
+
+          $contribPattern = '(?s)<!-- CONTRIBUTORS:START -->.*?<!-- CONTRIBUTORS:END -->'
+
+          if ($readme -notmatch $statsPattern) {
+              throw "Could not find STATS markers in README.md."
+          }
+
+          if ($readme -notmatch $contribPattern) {
+              throw "Could not find CONTRIBUTORS markers in README.md."
+          }
+
+          # MatchEvaluator prevents replacement text from interpreting
+          # dollar signs as regular-expression replacement variables.
+
+          $statsEvaluator = [System.Text.RegularExpressions.MatchEvaluator]{
+              param($match)
+              return $statsBlock
+          }
+
+          $contribEvaluator = [System.Text.RegularExpressions.MatchEvaluator]{
+              param($match)
+              return $contribBlock
+          }
+
+          $readme = [regex]::Replace(
+              $readme,
+              $statsPattern,
+              $statsEvaluator
+          )
+
+          $readme = [regex]::Replace(
+              $readme,
+              $contribPattern,
+              $contribEvaluator
+          )
 
           Set-Content -Path "README.md" -Value $readme -Encoding UTF8 -NoNewline
 
+          Write-Host "README statistics and contributors updated successfully!"
+
       - name: Commit and push updated README
+        shell: pwsh
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add README.md
-          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: auto-update README stats and contributors [skip ci]" && git push)
+
+          git diff --cached --quiet
+          $diffExitCode = $LASTEXITCODE
+
+          if ($diffExitCode -eq 1) {
+              git commit -m "docs: auto-update README stats and contributors [skip ci]"
+
+              if ($LASTEXITCODE -ne 0) {
+                  throw "Git commit failed."
+              }
+
+              git push
+
+              if ($LASTEXITCODE -ne 0) {
+                  throw "Git push failed."
+              }
+
+          } elseif ($diffExitCode -eq 0) {
+              Write-Host "README is already up to date. Nothing to commit."
+
+          } else {
+              throw "Git diff failed with exit code $diffExitCode."
+          }

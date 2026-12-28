@@ -12,8 +12,8 @@ This folder holds visual assets exclusively for the GitHub Pages site (`docs/`),
 ## How to Reference in `docs/index.md`
 Use relative paths from inside the `docs/` folder:
 ```markdown
-![GUI Preview](media/gui-preview.png)
-![Background Image 1](media/icon.png)
-![Background Image 2](media/icon2.png)
-![Background Image 3](media/icon3.png)
-![Background Image 4](media/icon4.png)
+![GUI Preview](docs/media/gui-preview.png)
+![Background Image 1](docs/media/icon.png)
+![Background Image 2](docs/media/icon2.png)
+![Background Image 3](docs/media/icon3.png)
+![Background Image 4](docs/media/icon4.png)
