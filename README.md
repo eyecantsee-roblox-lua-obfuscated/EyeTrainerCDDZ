@@ -94,15 +94,15 @@ Using this trainer in online multiplayer environments may violate service terms 
 
 ## 👥 Contributors
 <!-- CONTRIBUTORS:START -->
-
+<a href="https://github.com/eyecantsee-roblox-lua-obfuscated"><img src="https://avatars.githubusercontent.com/u/336164359?v=4&s=60" width="50" height="50" alt="eyecantsee-roblox-lua-obfuscated" title="eyecantsee-roblox-lua-obfuscated (Creator)" /></a> 
 <!-- CONTRIBUTORS:END -->
 
 ## 📊 Live Project Stats
 <!-- STATS:START -->
-* **Mod Version (ModInfo.json):** `1`
+* **Mod Version (`ModInfo.json`):** `2`
 * **C# Source Files:** `7` files in `src/`
-* **Total Commits:** `51`
-* **Last Updated:** `2026-12-27`
+* **Total Commits:** `55`
+* **Last Updated:** `2026-12-28`
 <!-- STATS:END -->
 
 ---
