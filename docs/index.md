@@ -36,4 +36,4 @@ Welcome to the official guide for **EyeTrainerCDDZ**, a custom trainer for *Clon
 * **F10** = Toggle Christmas Decorations
 
 
-<sub>👁️ This page was made and is maintained by Caleb Deckler (EyeCantSee) Official Trademarked/Licensed Name & Site 👁️</sub>
+<sub>👁️ This page was made and is maintained by Caleb Deckler (EyeCantSee), Official Trademarked/Licensed Name & Site 👁️</sub>

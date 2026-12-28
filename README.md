@@ -116,3 +116,13 @@ Using this trainer in online multiplayer environments may violate service terms 
 
 ## 💬 Contact
 Made by **EyeCantSee** — Add me on Discord: **`eyecantsee0466_`** OR Join my server: **`https://discord.gg/eyemodding`**
+
+<br>
+
+</br>
+
+<div align="center">
+  
+[![Join our Discord](https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/eyemodding)
+
+</div>

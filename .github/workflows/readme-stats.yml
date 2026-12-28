@@ -15,7 +15,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
@@ -41,15 +41,36 @@ jobs:
           <!-- STATS:END -->
           "@
 
-          # 2. Fetch live contributor avatars from GitHub API
+          # 2. Fetch repo owner + live contributors from GitHub API
           $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; "User-Agent" = "GitHub-Actions" }
-          $contributors = Invoke-RestMethod -Uri "https://github.com/eyecantsee-roblox-lua-obfuscated/EyeTrainerCDDZ/contributors" -Headers $headers
-          
-          $avatars = ""
-          foreach ($user in $contributors) {
-            if ($user.type -eq "User") {
-              $avatars += "<a href=`"(user.html_url)`"><img src=`"(user.avatar_url)&s=60`" width=`"50`" height=`"50`" alt=`"(user.login)`" title=`"(user.login) ((user.contributions) commits)`" /></a> "
+          $repoData = Invoke-RestMethod -Uri "https://github.com/eyecantsee-roblox-lua-obfuscated/EyeTrainerCDDZ" -Headers $headers
+          $owner = $repoData.owner
+
+          $userMap = @{}
+          $userMap[$owner.login] = @{
+            login = $owner.login
+            html_url = $owner.html_url
+            avatar_url = $owner.avatar_url
+            label = "$($owner.login) (Creator)"
+          }
+
+          try {
+            $contributors = Invoke-RestMethod -Uri "https://github.com/eyecantsee-roblox-lua-obfuscated/EyeTrainerCDDZ/contributors" -Headers $headers
+            foreach ($user in $contributors) {
+              if ($user.type -eq "User" -and -not $userMap.ContainsKey($user.login)) {
+                $userMap[$user.login] = @{
+                  login = $user.login
+                  html_url = $user.html_url
+                  avatar_url = $user.avatar_url
+                  label = "$($user.login) ($($user.contributions) commits)"
+                }
+              }
             }
+          } catch {}
+
+          $avatars = ""
+          foreach ($entry in $userMap.Values) {
+            $avatars += "<a href=`"(entry.html_url)`"><img src=`"(entry.avatar_url)&s=60`" width=`"50`" height=`"50`" alt=`"(entry.login)`" title=`"(entry.label)`" /></a> "
           }
 
           $contribBlock = @"
