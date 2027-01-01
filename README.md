@@ -101,8 +101,8 @@ Using this trainer in online multiplayer environments may violate service terms 
 <!-- STATS:START -->
 * **Mod Version (`ModInfo.json`):** `2`
 * **C# Source Files:** `7` files in `src/`
-* **Total Commits:** `58`
-* **Last Updated:** `2026-12-30`
+* **Total Commits:** `59`
+* **Last Updated:** `2026-12-31`
 <!-- STATS:END -->
 
 ---
